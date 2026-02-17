@@ -14,8 +14,12 @@
 
             <ion-grid>
                 <ion-row>
-                    <ion-col size="6" :key="photo.filepath" v-for="photo in photos">
-                        <ion-img :src="photo.webviewPath"></ion-img>
+                    <ion-col
+                        size="6"
+                        :key="photo.filepath"
+                        v-for="photo in photos"
+                    >
+                        <ion-img :src="photo.webviewPath" @click="showActionSheet(photo)"></ion-img>
                     </ion-col>
                 </ion-row>
             </ion-grid>
@@ -32,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import { camera } from "ionicons/icons";
+import { camera, trash, close } from "ionicons/icons";
 import {
     IonPage,
     IonHeader,
@@ -46,10 +50,37 @@ import {
     IonRow,
     IonCol,
     IonImg,
+    actionSheetController,
 } from "@ionic/vue";
 
+import type { UserPhoto } from "@/composables/usePhotoGallery";
 import { usePhotoGallery } from "@/composables/usePhotoGallery";
 
-const { addNewToGallery, photos } = usePhotoGallery();
+const { addNewToGallery, photos, deletePhoto } = usePhotoGallery();
+
+const showActionSheet = async (photo: UserPhoto) => {
+    const actionSheet = await actionSheetController.create({
+        header: "Photos",
+        buttons: [
+            {
+                text: "Delete",
+                role: "destructive",
+                icon: trash,
+                handler: () => {
+                    deletePhoto(photo);
+                },
+            },
+            {
+                text: "Cancel",
+                icon: close,
+                role: "cancel",
+                handler: () => {
+                    // Nothing to do, action sheet is automatically closed
+                },
+            },
+        ],
+    });
+    await actionSheet.present();
+};
 // import ExploreContainer from "@/components/ExploreContainer.vue";
 </script>

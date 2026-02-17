@@ -93,8 +93,16 @@ export const usePhotoGallery = () => {
     };
 
     const deletePhoto = async (photo: UserPhoto) => {
-        photos.value = photos.value.filter((p) => p.filepath !)
-    }
+        // Remove this photo from the Photos reference data array
+        photos.value = photos.value.filter((p) => p.filepath !== photo.filepath);
+
+        // Delete photo file from filesystem
+        const filename = photo.filepath.slice(photo.filepath.lastIndexOf('/') + 1);
+        await Filesystem.deleteFile({
+        path: filename,
+        directory: Directory.Data,
+        });
+    };
 
     onMounted(loadSaved);
     watch(photos, cachePhotos);
@@ -102,6 +110,7 @@ export const usePhotoGallery = () => {
     return {
         addNewToGallery,
         photos,
+        deletePhoto,
     };
 }
 
