@@ -20,6 +20,8 @@ import '@ionic/vue/css/text-transformation.css';
 import '@ionic/vue/css/flex-utils.css';
 import '@ionic/vue/css/display.css';
 
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -33,6 +35,8 @@ import '@ionic/vue/css/palettes/dark.system.css';
 
 /* Theme variables */
 import './theme/variables.css';
+
+defineCustomElements(window);
 
 const app = createApp(App)
   .use(IonicVue)
